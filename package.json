@@ -1,0 +1,12 @@
+{
+  "name": "della-foundation-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix della-website install",
+    "dev": "npm --prefix della-website run dev",
+    "build": "npm --prefix della-website run build",
+    "start": "npm --prefix della-website run start",
+    "typecheck": "npm --prefix della-website run typecheck"
+  }
+}

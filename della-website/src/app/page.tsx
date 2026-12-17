@@ -1,10 +1,13 @@
 import Link from "next/link";
 import SignupForm from "@/components/SignupForm";
+import IntroVideo from "@/components/IntroVideo";
 import { site } from "@/lib/site";
+import UpcomingEvents from "@/components/home/UpcomingEvents";
 
 export default function HomePage() {
   return (
     <>
+      <IntroVideo />
       <section className="wrap hero">
         <div>
           <h1>Caring for health, one community at a time.</h1>
@@ -25,6 +28,8 @@ export default function HomePage() {
           <span>Sample image</span>
         </div>
       </section>
+
+      <UpcomingEvents />
 
       <section className="section wrap">
         <h2>What we do</h2>

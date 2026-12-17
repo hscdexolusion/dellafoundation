@@ -14,6 +14,8 @@ export const site = {
   nav: [
     { href: "/about", label: "About" },
     { href: "/what-we-do", label: "What we do" },
+    { href: "/events", label: "Events" },
+    { href: "/news", label: "News" },
     { href: "/get-involved", label: "Get involved" },
     { href: "/contact", label: "Contact" },
   ],

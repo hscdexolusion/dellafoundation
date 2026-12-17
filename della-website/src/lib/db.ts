@@ -76,3 +76,5 @@ export async function confirmSubscriber(tokenHash: string): Promise<boolean> {
   if (error) throw new Error(`subscriber confirm failed: ${error.code ?? "unknown"}`);
   return (data?.length ?? 0) > 0;
 }
+
+export const serviceDb = db;

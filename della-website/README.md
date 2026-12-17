@@ -89,3 +89,61 @@ Team notifications deliberately contain no personal details. They say that a sub
 - **External security review**: the build plan includes a penetration test before launch. Schedule it before go-live.
 - **Dependencies**: run `npm audit` regularly, and keep Next.js on a patched release. Enable automated dependency
   alerts in your repository host.
+
+## Team area
+
+A private area for named team members, at `/team`. It is not linked from the public site and is excluded from search engines.
+
+### One-time setup
+
+1. In the Supabase SQL editor, run `supabase/team-area.sql` after `supabase/schema.sql`.
+2. In Supabase, go to Authentication, then Sign In / Providers, and **turn off "Allow new users to sign up"**. Only accounts you create can sign in.
+3. In Supabase, go to Authentication, then Multi-Factor, and **enable TOTP** (authenticator app codes).
+4. In Authentication, then Settings, set the JWT expiry to **1800 seconds** (30 minutes) to match the idle sign-out.
+5. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to your environment variables. All three are server-only.
+
+### Adding a team member
+
+1. In Supabase, go to Authentication, then Users, then **Add user**, and set an email and password.
+2. Copy the new user's ID, then run in the SQL editor:
+   `insert into public.team_members (user_id, name) values ('PASTE-USER-ID', 'Full Name');`
+3. The member signs in at `/team/sign-in` and sets up their authenticator app on first sign-in.
+
+To remove someone, set `active` to false in `team_members`.
+
+### Losing a phone
+
+In Supabase, open the user under Authentication, then Users, and remove their authenticator factor. They set it up again at their next sign-in.
+
+### What the team area records
+
+Every opened submission, status change, note, and subscriber export is written to `audit_log` with the team member's name and the time. If the record cannot be written, the action fails.
+
+### Not included yet
+
+- Backup codes for two-factor sign-in (recovery is through the steps above)
+- Managing team members from inside the site (currently done in Supabase)
+- Editing site content such as events and outreach updates (planned as the next build)
+
+## Events and news
+
+Team members manage events, outreaches, and news posts from **Events & news** in the team area. The public site shows them at `/events` and `/news`.
+
+### One-time setup
+
+1. In the Supabase SQL editor, run `supabase/content-area.sql` after the earlier SQL files. It creates the posts table and a public image bucket called `site-media`.
+2. Set `SUPABASE_URL` before you build the site. The image security policy uses it.
+
+### Publishing workflow
+
+- **Save draft** keeps an item private. Only the team can see it.
+- **Publish** makes it live immediately on the public site.
+- **Unpublish** hides a live item again. Its URL stops working until it is published again.
+- Event dates and times are entered in Ghana time, which matches UTC.
+- Event pages show the item in **Coming up** until the start time passes, then move it to **Past events**.
+
+### Safety
+
+- Post text is shown as plain text only. Pasted HTML is never rendered.
+- Images are checked by their contents, so a renamed file of another type is rejected. SVG files are never accepted.
+- Every create, edit, publish, and unpublish is recorded in `audit_log`.

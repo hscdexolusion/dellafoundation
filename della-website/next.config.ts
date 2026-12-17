@@ -2,11 +2,14 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+const supabaseUrl = process.env.SUPABASE_URL;
+const imageSources = ["'self'", "data:", "blob:", ...(supabaseUrl ? [new URL(supabaseUrl).origin] : [])].join(" ");
+
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src ${imageSources}`,
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
@@ -30,6 +33,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   turbopack: { root: process.cwd() },
+  experimental: {
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

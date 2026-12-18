@@ -1,18 +1,14 @@
 import "server-only";
 
-// Sends email through Resend's HTTP API. Without configuration, nothing is sent.
+// Sends email through Resend's HTTP API.
 // Email bodies never include the submitter's details for the team notification.
 
-export async function sendEmail(to: string, subject: string, text: string): Promise<boolean> {
+export async function sendEmail(to: string, subject: string, text: string): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM;
 
-  if (!apiKey || !from) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info(`[email not sent: not configured] ${subject}`);
-    }
-    return false;
-  }
+  if (!apiKey) throw new Error("Resend API key is not configured");
+  if (!from) throw new Error("Email sender address is not configured");
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -23,7 +19,7 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
     body: JSON.stringify({ from, to: [to], subject, text }),
     signal: AbortSignal.timeout(8000),
   });
-  return response.ok;
+  if (!response.ok) throw new Error(`Resend rejected the email request (${response.status})`);
 }
 
 export async function notifyTeam(subject: string): Promise<void> {

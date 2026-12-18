@@ -45,11 +45,12 @@ For a production check: `npm run build` then `npm start`.
 The service role key bypasses Row Level Security, so it must only ever be used on the server.
 It is never prefixed with `NEXT_PUBLIC_`, and it must never be placed in browser code or committed to git.
 
-## Email (optional at first)
+## Email
 
-Without `RESEND_API_KEY`, the site still works. Submissions are saved, but confirmation emails are not sent, and
-the console shows a note in development. To turn email on, create a Resend account, verify your sending domain,
-and set `RESEND_API_KEY`, `MAIL_FROM`, and `TEAM_NOTIFY_EMAIL`.
+Newsletter confirmation requires a Resend API key and a verified sender address. Set `RESEND_API_KEY` and
+`MAIL_FROM` in the server environment, and set `NEXT_PUBLIC_SITE_URL` to the public site URL so confirmation
+links work. If email delivery fails, the signup form reports the failure and lets the visitor retry.
+`TEAM_NOTIFY_EMAIL` is optional and receives team notifications when configured.
 
 Team notifications deliberately contain no personal details. They say that a submission arrived.
 
@@ -80,8 +81,7 @@ Team notifications deliberately contain no personal details. They say that a sub
 - **Rate limiting** is held in server memory, so it resets when the server restarts and is not shared between
   server instances. For busy traffic, move it to a shared store such as Upstash Redis.
 - **Bot protection** uses a honeypot and timing. Adding Cloudflare Turnstile is the next step if spam appears.
-- **Email confirmation** needs a sending domain before subscribers can confirm. Without email configured,
-  nobody can complete a subscription.
+- **Email confirmation** needs a verified sending domain and valid Resend credentials before subscribers can confirm.
 - **Newsletters** will need an unsubscribe link in every message you send. Add it before the first mailing.
 - **Analytics**: if you add analytics, update the cookie notice and the banner first.
 - **External security review**: the build plan includes a penetration test before launch. Schedule it before go-live.

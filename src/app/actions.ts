@@ -176,12 +176,25 @@ export async function subscribe(_prev: FormState, formData: FormData): Promise<F
 
   if (automated) return { ok: true, message: GENERIC_SUBSCRIBE_MESSAGE };
 
+  const token = newToken();
+  let status: Awaited<ReturnType<typeof savePendingSubscriber>>;
   try {
-    const token = newToken();
-    const status = await savePendingSubscriber(parsed.data.email, keyedHash(token));
-    if (status === "pending") {
-      const base = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-      const link = `${base}/newsletter/confirm?token=${token}`;
+    status = await savePendingSubscriber(parsed.data.email, keyedHash(token));
+  } catch (error) {
+    logFailure("subscribe", error);
+    return {
+      ok: false,
+      message: "We could not save your subscription. Please try again in a moment.",
+      values,
+    };
+  }
+
+  if (status === "pending") {
+    try {
+      const base = process.env.NEXT_PUBLIC_SITE_URL;
+      if (!base) throw new Error("Public site URL is not configured");
+      const link = new URL("/newsletter/confirm", base);
+      link.searchParams.set("token", token);
       await sendEmail(
         parsed.data.email,
         "Confirm your subscription to Della Foundation",
@@ -189,19 +202,19 @@ export async function subscribe(_prev: FormState, formData: FormData): Promise<F
           "Thank you for asking to hear from Della Foundation.",
           "",
           "Confirm your subscription with this link. It works for 48 hours:",
-          link,
+          link.toString(),
           "",
           "If you did not ask to subscribe, you can ignore this email.",
         ].join("\n")
       );
+    } catch (error) {
+      logFailure("subscribe email", error);
+      return {
+        ok: false,
+        message: "Your request was saved, but we could not send the confirmation email. Please try again in a moment.",
+        values,
+      };
     }
-  } catch (error) {
-    logFailure("subscribe", error);
-    return {
-      ok: false,
-      message: "We could not save your request. Please try again in a moment.",
-      values,
-    };
   }
 
   return { ok: true, message: GENERIC_SUBSCRIBE_MESSAGE };

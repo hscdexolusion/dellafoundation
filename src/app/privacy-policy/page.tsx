@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
           id: "retention",
           heading: "How long we keep it",
           paragraphs: [
-            "[Retention periods to confirm with the legal adviser.] Contact messages and involvement requests are kept while they are needed to reply and to keep records of our work. A subscription that is not confirmed within 48 hours can no longer be confirmed and must be requested again.",
+            "Contact messages and involvement requests are kept while they are needed to reply and to keep records of our work. A subscription that is not confirmed within 48 hours can no longer be confirmed and must be requested again.",
           ],
         },
         {

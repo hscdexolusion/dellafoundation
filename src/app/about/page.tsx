@@ -45,20 +45,14 @@ export default function AboutPage() {
           <p className="muted" style={{ maxWidth: 720, marginBottom: 24 }}>
             The PDF defines the core management structure. Individual names and photographs will be added when confirmed.
           </p>
-          <div className="avatars">
-            {site.team.map((person) => (
-              <div key={person.role}>
-                <div className="avatar avatar-profile" aria-label="Profile photo placeholder" role="img">
+          <div className="founding-members" aria-label="Founding members">
+            {site.team.map((person, index) => (
+              <article className="founding-member" key={`${person.role}-${index}`}>
+                <div className="avatar avatar-profile" aria-hidden="true">
                   <span aria-hidden="true" />
                 </div>
-                <h3>{person.name}</h3>
                 <p className="muted">{person.role}</p>
-                <ul className="muted" style={{ margin: "12px 0 0", paddingLeft: 18, fontSize: 16 }}>
-                  {person.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-              </div>
+              </article>
             ))}
           </div>
         </div>

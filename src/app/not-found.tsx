@@ -7,7 +7,7 @@ export default function NotFound() {
         404
       </div>
       <h1 style={{ fontSize: 52 }}>This page could not be found.</h1>
-      <p className="lead">Sample text: the link may be out of date, or the page may have moved.</p>
+      <p className="lead">The link may be out of date, or the page may have moved.</p>
       <div className="btn-row">
         <Link href="/" className="btn btn-primary">
           Go to home

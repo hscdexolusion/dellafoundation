@@ -34,5 +34,5 @@ on conflict (id) do nothing;
 alter table public.audit_log drop constraint if exists audit_log_action_check;
 alter table public.audit_log add constraint audit_log_action_check check (action in (
   'view_submission', 'mark_handled', 'mark_new', 'save_note', 'export_subscribers',
-  'create_post', 'edit_post', 'publish_post', 'unpublish_post'
+  'create_post', 'edit_post', 'publish_post', 'unpublish_post', 'delete_post'
 ));

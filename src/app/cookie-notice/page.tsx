@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie notice",
@@ -14,9 +13,6 @@ export default function CookieNoticePage() {
         This website uses one essential cookie to remember your choice about cookies. It does not set analytics or
         marketing cookies at launch.
       </p>
-      <div className="legal-note" style={{ marginTop: 40 }}>
-        {site.legalDraftNote}
-      </div>
       <div style={{ marginTop: 40 }}>
         <table className="cookie-table">
           <thead>

@@ -12,7 +12,8 @@ export type AuditAction =
   | "create_post"
   | "edit_post"
   | "publish_post"
-  | "unpublish_post";
+  | "unpublish_post"
+  | "delete_post";
 
 const TABLE = { contact: "contact_messages", interest: "interest_submissions" } as const;
 const KINDS: Kind[] = ["contact", "interest"];

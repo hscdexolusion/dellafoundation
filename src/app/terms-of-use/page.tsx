@@ -36,7 +36,7 @@ export default function TermsPage() {
           id: "changes",
           heading: "Changes to these terms",
           paragraphs: [
-            "We may update these terms from time to time. The date at the top of this page shows when they last changed. [Governing law and jurisdiction to confirm with the legal adviser.]",
+            "We may update these terms from time to time. Please review this page periodically for changes.",
           ],
         },
       ]}

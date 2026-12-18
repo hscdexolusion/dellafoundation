@@ -103,7 +103,8 @@ export async function uploadPostImage(file: File): Promise<{ path: string } | { 
 }
 
 export async function removeStoredImage(path: string): Promise<void> {
-  await serviceDb().storage.from(BUCKET).remove([path]);
+  const { error } = await serviceDb().storage.from(BUCKET).remove([path]);
+  if (error) throw new Error("image removal failed");
 }
 
 /** Validates the text fields. Event dates are checked separately in the action. */
@@ -162,6 +163,15 @@ export async function updatePost(id: string, data: Partial<PostWrite>): Promise<
     .update({ ...data, updated_at: new Date().toISOString() })
     .eq("id", id);
   if (error) throw new Error("update post failed");
+}
+
+export async function deleteEventPost(id: string): Promise<void> {
+  const { error, count } = await serviceDb()
+    .from("posts")
+    .delete({ count: "exact" })
+    .eq("id", id)
+    .eq("kind", "event");
+  if (error || count !== 1) throw new Error("delete event failed");
 }
 
 // Public queries (published items only)

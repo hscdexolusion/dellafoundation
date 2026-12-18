@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 };
 
 const messages: Record<string, string> = {
-  contact: "Your message has reached the team. Sample text: we will reply within a stated time frame.",
-  interest: "Your request has reached the team. Sample text: we will be in touch with next steps.",
-  newsletter: "Your subscription is confirmed. Sample text: you will hear from us with updates.",
+  contact: "Your message has reached the team. We will reply as soon as we can.",
+  interest: "Thank you for your interest in volunteering, partnering with, or supporting Della Foundation. Your request has reached the team, and we will be in touch with next steps.",
+  newsletter: "Your subscription is confirmed. Thank you for staying connected with Della Foundation.",
 };
 
 export default async function ThankYouPage({
@@ -22,7 +22,7 @@ export default async function ThankYouPage({
   const expired = from === "newsletter" && status === "failed";
   const message = expired
     ? "This confirmation link has expired or was already used. You can subscribe again from the home page."
-    : messages[from ?? ""] ?? "Sample text: thank you for getting in touch.";
+    : messages[from ?? ""] ?? "Thank you for getting in touch. Your message has reached the team.";
 
   return (
     <section className="centre wrap" style={{ minHeight: 640, paddingTop: 72, paddingBottom: 96 }}>

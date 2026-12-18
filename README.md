@@ -11,7 +11,7 @@ self-hosted Fira Sans, and Resend for email (optional until you are ready to sen
 - Contact, interest, and newsletter forms with server-side validation
 - Double opt-in for the email list (confirmation link valid for 48 hours)
 - Thank-you, not-found, and error pages
-- Privacy policy, terms of use, cookie notice, and registration details pages (draft text)
+- Privacy policy, terms of use, cookie notice, and registration details pages
 - Cookie choice banner, with one essential cookie
 - Sitemap and robots file
 
@@ -20,11 +20,9 @@ review, and donations, which come later.
 
 ## Before you publish
 
-1. Replace the sample text. Every line marked "Sample text:" lives in `src/app` and `src/lib/site.ts`.
-2. Replace the [bracketed] placeholders: contact details, registration details, retention periods, governing law,
-   and the last-updated dates.
-3. Have the foundation's legal adviser review all four legal pages. The draft text is a starting point, not legal advice.
-4. Add real social media links to `src/lib/site.ts` (they are shown as labels only for now).
+1. Verify the foundation's official registration information before publishing it.
+2. Have the foundation's legal adviser review the legal pages before launch.
+3. Add real social media links to `src/lib/site.ts` (they are shown as labels only for now).
 
 ## Local setup
 

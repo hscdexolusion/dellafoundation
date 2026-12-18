@@ -5,7 +5,7 @@ import { formatWhen } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Events and news" };
 
-export default async function ContentPage({ searchParams }: { searchParams: Promise<{ type?: string; status?: string }> }) {
+export default async function ContentPage({ searchParams }: { searchParams: Promise<{ type?: string; status?: string; deleted?: string; mediaCleanup?: string }> }) {
   const params = await searchParams;
   const type: PostKind | "all" = params.type === "event" || params.type === "news" ? params.type : "all";
   const status: PostStatus | "all" = params.status === "published" || params.status === "draft" ? params.status : "all";
@@ -45,6 +45,13 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
           </Link>
         </div>
       </div>
+
+      {params.deleted === "1" ? (
+        <div className="flash ok" role="status">
+          Event permanently deleted.
+          {params.mediaCleanup === "failed" ? " Its uploaded image could not be removed; contact support to clean up the unused file." : ""}
+        </div>
+      ) : null}
 
       {rows.length === 0 ? (
         <p className="empty">Nothing here yet. Create an event or a news post to get started.</p>

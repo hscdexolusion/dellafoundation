@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { savePost } from "@/app/team/content-actions";
+import { deleteEvent, savePost } from "@/app/team/content-actions";
 import { initialFormState, type FormState } from "@/lib/form-state";
 import { Field, Notice } from "@/components/FormFields";
 import { toDateTimeLocal } from "@/lib/format";
@@ -37,6 +37,7 @@ export default function PostForm({
   };
 
   return (
+    <>
     <form action={action} className="form-panel" style={{ maxWidth: 820 }}>
       <input type="hidden" name="kind" value={kind} />
       {post ? <input type="hidden" name="id" value={post.id} /> : null}
@@ -121,6 +122,21 @@ export default function PostForm({
         )}
       </div>
     </form>
+    {post?.kind === "event" ? (
+      <form
+        action={deleteEvent}
+        onSubmit={(event) => {
+          if (!window.confirm("Permanently delete this event? This cannot be undone.")) event.preventDefault();
+        }}
+        style={{ maxWidth: 820, marginTop: 16 }}
+      >
+        <input type="hidden" name="id" value={post.id} />
+        <button type="submit" className="btn btn-ghost">
+          Delete permanently
+        </button>
+      </form>
+    ) : null}
+    </>
   );
 }
 

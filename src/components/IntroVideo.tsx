@@ -5,19 +5,24 @@ import { useEffect, useRef, useState } from "react";
 const SESSION_KEY = "della-intro-seen";
 
 export default function IntroVideo() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const skipButtonRef = useRef<HTMLButtonElement>(null);
+  const previousOverflowRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(SESSION_KEY) === "true") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.sessionStorage.getItem(SESSION_KEY) === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(false);
+      return;
+    }
 
-    const previousOverflow = document.body.style.overflow;
+    previousOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    setOpen(true);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      if (previousOverflowRef.current !== null) {
+        document.body.style.overflow = previousOverflowRef.current;
+        previousOverflowRef.current = null;
+      }
     };
   }, []);
 
@@ -27,7 +32,10 @@ export default function IntroVideo() {
 
   const closeIntro = () => {
     window.sessionStorage.setItem(SESSION_KEY, "true");
-    document.body.style.overflow = "";
+    if (previousOverflowRef.current !== null) {
+      document.body.style.overflow = previousOverflowRef.current;
+      previousOverflowRef.current = null;
+    }
     setOpen(false);
   };
 

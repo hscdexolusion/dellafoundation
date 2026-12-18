@@ -11,7 +11,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         </svg>
       </div>
       <h1 style={{ fontSize: 52 }}>Something went wrong on our side.</h1>
-      <p className="lead">Sample text: try again in a moment. If the problem continues, contact the team.</p>
+      <p className="lead">Please try again in a moment. If the problem continues, contact the team.</p>
       <div className="btn-row">
         <button type="button" className="btn btn-primary" onClick={() => reset()}>
           Try again

@@ -1,5 +1,4 @@
-// Website content. All copy here is sample text from the approved UI design.
-// Replace the sample text and the [bracketed] placeholders with approved content.
+// Public website content.
 
 export const site = {
   name: "Della Foundation",
@@ -45,24 +44,25 @@ export const site = {
   ],
   team: [
     {
-      name: "Name to be confirmed",
-      role: "Executive Director",
-      details: ["Organizational leadership", "Community outreach", "Partnership coordination"],
+      role: "Founder",
     },
     {
-      name: "Name to be confirmed",
-      role: "Secretary",
-      details: ["Governance support", "Records and reporting", "Program administration"],
+      role: "Co-Founder",
     },
     {
-      name: "Name to be confirmed",
-      role: "Clinical Manager",
-      details: ["Clinical oversight", "Quality and safety", "Referral coordination"],
+      role: "Co-Founder",
     },
     {
-      name: "Name to be confirmed",
-      role: "Volunteer Coordinator",
-      details: ["Volunteer coordination", "Training and support", "Community mobilization"],
+      role: "Founding Secretary",
+    },
+    {
+      role: "Founding Treasurer",
+    },
+    {
+      role: "Founding Member",
+    },
+    {
+      role: "Founding Member",
     },
   ],
   interests: [
@@ -70,8 +70,6 @@ export const site = {
     { value: "partner", label: "Partner" },
     { value: "support", label: "Support" },
   ] as const,
-  legalDraftNote:
-    "Draft text for layout and review. Replace it with wording approved by the foundation's legal adviser before launch.",
 };
 
 export type InterestValue = (typeof site.interests)[number]["value"];

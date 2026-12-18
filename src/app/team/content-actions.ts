@@ -7,6 +7,7 @@ import { requireTeamMember } from "@/lib/team-auth";
 import { audit, isUuid } from "@/lib/team-data";
 import {
   createPost,
+  deleteEventPost,
   getPostById,
   isPostKind,
   parseAccraDateTime,
@@ -137,4 +138,29 @@ export async function savePost(_prev: FormState, formData: FormData): Promise<Fo
 
   revalidatePath("/", "layout");
   redirect(`/team/content/${savedId}?saved=1`);
+}
+
+export async function deleteEvent(formData: FormData): Promise<void> {
+  const member = await requireTeamMember();
+  const id = text(formData, "id");
+  if (!isUuid(id)) throw new Error("invalid event");
+
+  const post = await getPostById(id);
+  if (!post || post.kind !== "event") throw new Error("event not found");
+
+  await deleteEventPost(id);
+  await audit(member.userId, "delete_post", `event:${id}`);
+
+  let mediaCleanupFailed = false;
+  if (post.image_path) {
+    try {
+      await removeStoredImage(post.image_path);
+    } catch (error) {
+      console.error("[event delete] image cleanup failed", error);
+      mediaCleanupFailed = true;
+    }
+  }
+
+  revalidatePath("/", "layout");
+  redirect(`/team/content?deleted=1${mediaCleanupFailed ? "&mediaCleanup=failed" : ""}`);
 }

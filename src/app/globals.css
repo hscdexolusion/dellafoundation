@@ -21,6 +21,8 @@ h2 { font-weight:800; font-size:44px; line-height:1.08; letter-spacing:-0.02em; 
 h3 { font-weight:700; font-size:22px; line-height:1.25; margin:0 0 10px; color:var(--ink); }
 p { font-size:18px; line-height:1.6; margin:0 0 16px; color:var(--ink); }
 .lead { font-size:21px; line-height:1.55; max-width:560px; }
+.about-intro { text-align:center; }
+.about-intro .lead { max-width:none; }
 .muted { color:var(--muted); }
 .section { padding:96px 0; }
 .mist { background:var(--mist); }

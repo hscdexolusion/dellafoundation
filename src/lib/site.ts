@@ -45,9 +45,13 @@ export const site = {
   team: [
     {
       role: "Founder",
+      name: "Nyamuame Delight Kodzo",
+      image: "/founding-members/nyamuame-delight-kodzo.jpg",
     },
     {
       role: "Co-Founder",
+      name: "Tay-Worgbale Stevestan Mawudekakomayor",
+      image: "/founding-members/tay-worgbale-stevestan-mawudekakomayor.jpg",
     },
     {
       role: "Co-Founder",

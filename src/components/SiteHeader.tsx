@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import MobileMenu from "@/components/MobileMenu";
+import HeaderActions from "@/components/HeaderActions";
 
 export default function SiteHeader() {
   return (
@@ -17,12 +17,7 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <div className="nav-right">
-            <Link href="/contact" className="btn btn-primary desktop-cta">
-              Get in touch
-            </Link>
-            <MobileMenu />
-          </div>
+          <HeaderActions />
         </div>
       </div>
     </header>

@@ -69,6 +69,9 @@ export default function HomePage() {
           <div>
             <h2>Stay updated</h2>
             <p>Receive news about mobile outreach days, community impact and upcoming opportunities to take part.</p>
+            <p className="muted" style={{ marginTop: 16 }}>
+              Please confirm your subscription using the email link within 48 hours. The link expires after that.
+            </p>
           </div>
           <SignupForm />
         </div>

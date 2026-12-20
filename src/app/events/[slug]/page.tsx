@@ -33,6 +33,15 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <img className="post-image" src={imageUrl(post.image_path)} alt={post.image_alt ?? ""} />
       ) : null}
       <PostBody body={post.body} />
+      <section className="support-cta">
+        <div>
+          <h2>Support this event</h2>
+          <p className="muted">Help make this community health outreach possible with a contribution.</p>
+        </div>
+        <Link href="/support" className="btn btn-primary">
+          See ways to support
+        </Link>
+      </section>
     </article>
   );
 }

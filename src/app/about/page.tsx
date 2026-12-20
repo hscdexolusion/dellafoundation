@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,19 +16,29 @@ export default function AboutPage() {
           The idea behind DELLA FOUNDATION was born out of an experience I had during my clinical internship.
           During one of my clinical rotations, a pregnant woman who was approaching her expected date of delivery reported to the ultrasound department for a scan. To our surprise, upon further interaction, we discovered that it was her first ultrasound examination since the beginning of her pregnancy, despite being in her third trimester.
           The sonographer, seeking to understand why she had not had an ultrasound examination earlier in her pregnancy, asked her a few questions. With some hesitation, she responded in Twi: "Sika nni hɔ," meaning, "There is no money."
+        </p>
+        <p className="lead">
           Her response was simple, but it carried a profound message.
           The ultrasound examination was subsequently performed, including an assessment of the foetal anatomy, which revealed foetal hydronephrosis.
           As an intern, this experience left me with several unanswered questions. How many pregnant women in underserved communities are unable to access routine ultrasound examinations because they cannot afford them? How many conditions could be identified earlier if financial barriers did not stand in the way of essential diagnostic services?
+        </p>
+        <p className="lead">
           Beyond this experience, other concerns continued to emerge.
           A student nurse shared observations about the increasing number of students presenting with elevated blood pressure, raising concerns about hypertension among young people. The health challenges of the elderly population also remain a concern, while sexually transmitted infections continue to pose significant public health challenges.
           These experiences, observations and conversations gradually broadened my understanding of the healthcare gaps within our communities.
           I began to realise that access to healthcare goes beyond the availability of health facilities. Affordability, awareness, early detection and timely intervention are equally important in ensuring that individuals receive the care they need.
+        </p>
+        <p className="lead">
           It was these experiences and reflections that inspired the decision to establish DELLA FOUNDATION.
           The foundation is envisioned as a platform committed to addressing identified gaps in healthcare delivery, promoting health education, encouraging preventive healthcare practices and improving access to essential health services, particularly among underserved and vulnerable populations.
           Although the initial inspiration came from an experience within medical imaging, the vision extends beyond a single healthcare specialty. It embraces a broader commitment to improving health outcomes and making a meaningful difference in the lives of individuals and communities.
-
+        </p>
+        <p className="lead">
           DELLA FOUNDATION is more than a name; it is a response to a need, a commitment to service and a vision inspired by the belief that access to quality healthcare should not be determined by one's financial circumstances.
-                  </p>
+        </p>
+        <p className="about-founder">
+          <strong>Founder: Nyamuame Delight Kodzo</strong>
+        </p>
       </section>
       <section className="section wrap" style={{ paddingTop: 72 }}>
         <div className="cols3">
@@ -56,14 +67,25 @@ export default function AboutPage() {
         <div className="wrap">
           <h2>Our founding team</h2>
           <p className="muted" style={{ maxWidth: 720, marginBottom: 24 }}>
-            The PDF defines the core management structure. Individual names and photographs will be added when confirmed.
+            Meet our founder and co-founder. Profiles for the other founding team members will be added as they are confirmed.
           </p>
           <div className="founding-members" aria-label="Founding members">
             {site.team.map((person, index) => (
               <article className="founding-member" key={`${person.role}-${index}`}>
-                <div className="avatar avatar-profile" aria-hidden="true">
-                  <span aria-hidden="true" />
-                </div>
+                {person.image ? (
+                  <Image
+                    className="avatar-profile founding-member-photo"
+                    src={person.image}
+                    alt={`${person.name}, ${person.role}`}
+                    width={280}
+                    height={280}
+                  />
+                ) : (
+                  <div className="avatar avatar-profile" aria-hidden="true">
+                    <span aria-hidden="true" />
+                  </div>
+                )}
+                {person.name ? <h3>{person.name}</h3> : null}
                 <p className="muted">{person.role}</p>
               </article>
             ))}

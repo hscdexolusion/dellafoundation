@@ -47,7 +47,7 @@ export default function SignupForm() {
         <Notice state={state} />
       </div>
       <p className="muted" style={{ fontSize: 15, marginTop: 12 }}>
-        We will send a confirmation link. Your details are covered by our privacy policy.
+        Check your email and confirm within 48 hours using the link we send. Your details are covered by our privacy policy.
       </p>
     </div>
   );

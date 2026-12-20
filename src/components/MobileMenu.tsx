@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { site } from "@/lib/site";
 
-export default function MobileMenu() {
+export default function MobileMenu({ showContactAction }: { showContactAction: boolean }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
 
   function closeMenu() {
@@ -44,9 +44,11 @@ export default function MobileMenu() {
             {item.label}
           </Link>
         ))}
-        <Link href="/contact" onClick={closeMenu}>
-          Get in touch
-        </Link>
+        {showContactAction ? (
+          <Link href="/contact" onClick={closeMenu}>
+            Get in touch
+          </Link>
+        ) : null}
       </nav>
     </details>
   );

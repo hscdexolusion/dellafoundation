@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PostListItem from "@/components/posts/PostListItem";
 import { listPublished, type Post } from "@/lib/posts";
 
@@ -48,6 +49,15 @@ export default async function EventsPage() {
           ) : null}
         </>
       )}
+      <div className="support-cta">
+        <div>
+          <h2>Support an upcoming event</h2>
+          <p className="muted">Help make community health outreach possible with a contribution.</p>
+        </div>
+        <Link href="/support" className="btn btn-primary">
+          See ways to support
+        </Link>
+      </div>
     </section>
   );
 }

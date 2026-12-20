@@ -12,8 +12,8 @@ export default function WhatWeDoPage() {
       <section className="wrap" style={{ padding: "72px 0 56px" }}>
         <h1 className="page-title">What we do</h1>
         <p className="lead">
-          We deliver free primary health care through monthly mobile outreach, moving toward a fixed community
-          site as demand and funding grow.
+          We deliver free primary health care through outreaches in  fixed communities
+          based on demand and funding available.
         </p>
       </section>
       <section className="wrap" style={{ paddingBottom: 96 }}>

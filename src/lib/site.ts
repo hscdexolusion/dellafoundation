@@ -1,5 +1,12 @@
 // Public website content.
 
+type TeamMember = {
+  role: string;
+  name?: string;
+  nameParts?: string[];
+  image?: string;
+};
+
 export const site = {
   name: "Della Foundation",
   description:
@@ -46,29 +53,36 @@ export const site = {
     {
       role: "Founder",
       name: "Nyamuame Delight Kodzo",
+      nameParts: ["Nyamuame", "Delight", "Kodzo"],
       image: "/founding-members/nyamuame-delight-kodzo.jpg",
     },
     {
       role: "Co-Founder",
       name: "Tay-Worgbale Stevestan Mawudekakomayor",
+      nameParts: ["Tay-Worgbale", "Stevestan", "Mawudekakomayor"],
       image: "/founding-members/tay-worgbale-stevestan-mawudekakomayor.jpg",
     },
     {
       role: "Co-Founder",
+      nameParts: undefined,
     },
     {
       role: "Founding Secretary",
+      nameParts: undefined,
     },
     {
       role: "Founding Treasurer",
+      nameParts: undefined,
     },
     {
       role: "Founding Member",
+      nameParts: undefined,
     },
     {
       role: "Founding Member",
+      nameParts: undefined,
     },
-  ],
+  ] as TeamMember[],
   interests: [
     { value: "volunteer", label: "Volunteer" },
     { value: "partner", label: "Partner" },

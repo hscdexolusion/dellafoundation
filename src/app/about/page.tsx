@@ -37,7 +37,12 @@ export default function AboutPage() {
           DELLA FOUNDATION is more than a name; it is a response to a need, a commitment to service and a vision inspired by the belief that access to quality healthcare should not be determined by one's financial circumstances.
         </p>
         <p className="about-founder">
-          <strong>Founder: Nyamuame Delight Kodzo</strong>
+          <strong>Founder:</strong>
+          <span className="founder-name">
+            <span>Nyamuame</span>
+            <span>Delight</span>
+            <span>Kodzo</span>
+          </span>
         </p>
       </section>
       <section className="section wrap" style={{ paddingTop: 72 }}>
@@ -79,13 +84,22 @@ export default function AboutPage() {
                     alt={`${person.name}, ${person.role}`}
                     width={280}
                     height={280}
+                    style={{ objectPosition: "50% 15%" }}
                   />
                 ) : (
                   <div className="avatar avatar-profile" aria-hidden="true">
                     <span aria-hidden="true" />
                   </div>
                 )}
-                {person.name ? <h3>{person.name}</h3> : null}
+                {person.nameParts ? (
+                  <h3 className="founding-member-name">
+                    {person.nameParts.map((namePart) => (
+                      <span key={namePart}>{namePart}</span>
+                    ))}
+                  </h3>
+                ) : person.name ? (
+                  <h3>{person.name}</h3>
+                ) : null}
                 <p className="muted">{person.role}</p>
               </article>
             ))}

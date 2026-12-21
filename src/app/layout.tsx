@@ -9,6 +9,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CookieBanner from "@/components/CookieBanner";
 import { site } from "@/lib/site";
+import MotionEffects from "@/components/motion/MotionEffects";
+import BackToTop from "@/components/motion/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -31,7 +33,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main">
+          {children}
+          <MotionEffects />
+          <BackToTop />
+        </main>
         <SiteFooter />
         <CookieBanner />
       </body>

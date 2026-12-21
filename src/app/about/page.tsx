@@ -37,12 +37,7 @@ export default function AboutPage() {
           DELLA FOUNDATION is more than a name; it is a response to a need, a commitment to service and a vision inspired by the belief that access to quality healthcare should not be determined by one's financial circumstances.
         </p>
         <p className="about-founder">
-          <strong>Founder:</strong>
-          <span className="founder-name">
-            <span>Nyamuame</span>
-            <span>Delight</span>
-            <span>Kodzo</span>
-          </span>
+          <strong>Founder: Nyamuame Delight Kodzo</strong>
         </p>
       </section>
       <section className="section wrap" style={{ paddingTop: 72 }}>

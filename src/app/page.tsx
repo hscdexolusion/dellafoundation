@@ -24,9 +24,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="capsule" aria-hidden="true">
-          <span>Sample image</span>
-        </div>
       </section>
 
       <UpcomingEvents />

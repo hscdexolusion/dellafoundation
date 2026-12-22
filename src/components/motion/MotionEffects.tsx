@@ -8,6 +8,26 @@ const REVEAL_SELECTOR = [
   ".page-title",
   ".home-event",
   ".post-item",
+  ".toolbar",
+  ".head-row",
+  ".panel",
+  ".detail",
+  ".auth-box",
+  ".auth-l",
+  ".seg",
+  ".table",
+  "table.t",
+  ".mrow",
+  ".mtabs",
+  ".decision",
+  ".setup",
+  ".step",
+  ".codes",
+  ".qr-img",
+  ".kv",
+  ".field-block",
+  ".side .item",
+  ".top",
   ".cols3 > div",
   ".opts > .opt",
   ".row",
@@ -15,7 +35,6 @@ const REVEAL_SELECTOR = [
   ".legal-section",
   ".details",
   ".dl",
-  "table.t",
 ].join(", ");
 
 function isInViewport(element: HTMLElement) {
@@ -27,23 +46,20 @@ export default function MotionEffects() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (
-      document.querySelector(".team-root") ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
     const header = document.querySelector<HTMLElement>(".site-head");
     const headings = Array.from(
       document.querySelectorAll<HTMLElement>("main h1, main h2, main h3"),
-    ).filter((heading) => !heading.closest(".team-root, .cookie-banner, footer"));
+    ).filter((heading) => !heading.closest(".cookie-banner, footer"));
     const revealElements = Array.from(
       document.querySelectorAll<HTMLElement>(`main ${REVEAL_SELECTOR}`),
     ).filter(
       (element) =>
         !element.matches("h1, h2, h3") &&
-        !element.closest(".team-root, .cookie-banner, footer"),
+        !element.closest(".cookie-banner, footer"),
     );
     const observed = new Set<HTMLElement>();
     const initiallyVisible: HTMLElement[] = [];
@@ -117,7 +133,7 @@ export default function MotionEffects() {
 
     if (pointerFine.matches) {
       const buttons = Array.from(
-        document.querySelectorAll<HTMLElement>("main .btn-primary, main .btn-teal"),
+        document.querySelectorAll<HTMLElement>("main .btn-primary, main .btn-teal, main .btn-ghost"),
       );
       for (const button of buttons) {
         const move = (event: PointerEvent) => {
@@ -147,8 +163,10 @@ export default function MotionEffects() {
         });
       }
 
-      const hero = document.querySelector<HTMLElement>("main .hero");
-      if (hero) {
+      const spotlights = Array.from(
+        document.querySelectorAll<HTMLElement>("main .hero, main .auth-l"),
+      );
+      for (const hero of spotlights) {
         const moveSpotlight = (event: PointerEvent) => {
           const bounds = hero.getBoundingClientRect();
           hero.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
@@ -165,7 +183,9 @@ export default function MotionEffects() {
         });
       }
 
-      const cards = Array.from(document.querySelectorAll<HTMLElement>("main .home-event"));
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>("main .home-event, main .panel, main .qr-img, main .auth-box"),
+      );
       for (const card of cards) {
         const tilt = (event: PointerEvent) => {
           const bounds = card.getBoundingClientRect();

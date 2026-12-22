@@ -115,3 +115,191 @@ button[disabled] { opacity:.6; cursor:progress; }
 
 .team-root .auth { min-height:100vh; }
 .tag-live { background:var(--navy); color:#fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.team-root) { scroll-behavior:smooth; }
+
+  .team-root .w {
+    display:inline-block;
+    overflow:hidden;
+    vertical-align:top;
+    padding-bottom:.08em;
+    margin-bottom:-.08em;
+  }
+  .team-root .wi {
+    display:inline-block;
+    transform:translateY(110%);
+    transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 70ms);
+  }
+  .team-root .is-in .wi { transform:none; }
+  .team-root .reveal {
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .team-root .reveal.is-in {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .team-root .side .item,
+  .team-root .seg a,
+  .team-root .table-link,
+  .team-root .back,
+  .team-root .btn-ghost-link {
+    transition:color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  }
+  .team-root .side .item:hover,
+  .team-root .seg a:hover { transform:translateX(3px); }
+  .team-root .table-link,
+  .team-root .back,
+  .team-root .btn-ghost-link { position:relative; text-decoration:none; }
+  .team-root .table-link::after,
+  .team-root .back::after,
+  .team-root .btn-ghost-link::after {
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-3px;
+    height:1px;
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform 200ms ease;
+  }
+  .team-root .table-link:hover::after,
+  .team-root .table-link:focus-visible::after,
+  .team-root .back:hover::after,
+  .team-root .back:focus-visible::after,
+  .team-root .btn-ghost-link:hover::after,
+  .team-root .btn-ghost-link:focus-visible::after { transform:scaleX(1); }
+
+  .team-root .panel,
+  .team-root .auth-box,
+  .team-root .mrow,
+  .team-root .decision,
+  .team-root .step,
+  .team-root .codes div,
+  .team-root .qr-img,
+  .team-root table.t tbody tr {
+    transition:transform 300ms ease, box-shadow 300ms ease, background 300ms ease;
+  }
+  .team-root table.t tbody tr:hover {
+    background:#F8FBFC;
+  }
+  .team-root table.t tbody tr:hover td:first-child {
+    border-radius:14px 0 0 14px;
+  }
+  .team-root table.t tbody tr:hover td:last-child {
+    border-radius:0 14px 14px 0;
+  }
+  .team-root .panel:hover,
+  .team-root .mrow:hover,
+  .team-root .decision:hover,
+  .team-root .codes div:hover {
+    transform:translateY(-2px);
+  }
+
+  .team-root .btn,
+  .team-root button.btn-primary,
+  .team-root button.btn-teal,
+  .team-root button.btn-ghost {
+    --mag-x:0px;
+    --mag-y:0px;
+    --hover-y:0px;
+    --button-scale:1;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    transform:translate(var(--mag-x),calc(var(--mag-y) + var(--hover-y))) scale(var(--button-scale));
+    transition:transform 300ms ease, opacity 200ms ease, box-shadow 300ms ease;
+  }
+  .team-root .btn:hover,
+  .team-root button.btn-primary:hover,
+  .team-root button.btn-teal:hover,
+  .team-root button.btn-ghost:hover {
+    --hover-y:-2px;
+    box-shadow:0 10px 22px rgba(11,27,51,.16);
+  }
+  .team-root .btn:active,
+  .team-root button.btn-primary:active,
+  .team-root button.btn-teal:active,
+  .team-root button.btn-ghost:active { --button-scale:.98; }
+  .team-root .btn::after,
+  .team-root button.btn-primary::after,
+  .team-root button.btn-teal::after,
+  .team-root button.btn-ghost::after {
+    content:"";
+    position:absolute;
+    inset:0 auto 0 -60%;
+    width:55%;
+    pointer-events:none;
+    opacity:0;
+    transform:translateX(0);
+    background:linear-gradient(110deg,transparent,rgba(255,255,255,.28),transparent);
+  }
+  .team-root .btn:hover::after,
+  .team-root button.btn-primary:hover::after,
+  .team-root button.btn-teal:hover::after,
+  .team-root button.btn-ghost:hover::after {
+    opacity:1;
+    transform:translateX(300%);
+    transition:transform 450ms ease, opacity 180ms ease;
+  }
+
+  .team-root .auth-l {
+    position:relative;
+    isolation:isolate;
+  }
+  .team-root .auth-l::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0;
+    pointer-events:none;
+    background:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),rgba(0,190,192,.18),transparent 72%);
+    transition:opacity 300ms ease;
+  }
+  .team-root .auth-l.spotlight-active::before { opacity:1; }
+
+  .team-root .panel,
+  .team-root .codes,
+  .team-root .qr-img,
+  .team-root .auth-box {
+    --tilt-x:0deg;
+    --tilt-y:0deg;
+    --tilt-scale:1;
+  }
+  .team-root .panel,
+  .team-root .qr-img,
+  .team-root .auth-box {
+    transform:perspective(800px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) scale(var(--tilt-scale));
+  }
+  .team-root .panel.reveal.is-in,
+  .team-root .qr-img.reveal.is-in,
+  .team-root .auth-box.reveal.is-in {
+    transform:perspective(800px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) scale(var(--tilt-scale)) translateY(0);
+  }
+  .team-root .input-el,
+  .team-root .search,
+  .team-root .input,
+  .team-root textarea {
+    transition:border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+  .team-root .input-el:focus,
+  .team-root .search:focus,
+  .team-root .input:focus,
+  .team-root textarea:focus {
+    border-color:var(--navy);
+    box-shadow:0 0 0 4px rgba(0,32,96,.08);
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .team-root .btn,
+  .team-root button.btn-primary,
+  .team-root button.btn-teal,
+  .team-root button.btn-ghost { will-change:transform; }
+}

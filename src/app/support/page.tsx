@@ -14,16 +14,16 @@ export default function SupportPage() {
         Your contribution helps Della Foundation bring free health services to underserved communities.
       </p>
       <p className="legal-note" role="note">
-        Sample details are shown below and will be replaced with confirmed payment information. Please do not send funds
-        using these sample details.
+        Bank transfer and GoFundMe details are samples and are not ready for use. Please contact us if you need help
+        confirming payment information.
       </p>
       <div className="support-methods">
         <article className="support-method">
           <h2>Mobile Money (MoMo)</h2>
           <dl className="support-details">
-            <div><dt>Network</dt><dd>Sample network (to be confirmed)</dd></div>
-            <div><dt>Number</dt><dd>000 000 0000 (sample only)</dd></div>
-            <div><dt>Account name</dt><dd>Della Foundation (sample recipient)</dd></div>
+            <div><dt>Network</dt><dd>MTN</dd></div>
+            <div><dt>Number</dt><dd>0556017309</dd></div>
+            <div><dt>Account name</dt><dd>DELIGHT KODZO NYAMUAME</dd></div>
           </dl>
         </article>
         <article className="support-method">

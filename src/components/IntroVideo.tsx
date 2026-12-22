@@ -4,13 +4,30 @@ import { useEffect, useRef, useState } from "react";
 
 const SESSION_KEY = "della-intro-seen";
 
+function hasSeenIntro() {
+  try {
+    return window.sessionStorage.getItem(SESSION_KEY) === "true";
+  } catch (error) {
+    console.warn("Unable to read intro video state from session storage.", error);
+    return false;
+  }
+}
+
+function markIntroSeen() {
+  try {
+    window.sessionStorage.setItem(SESSION_KEY, "true");
+  } catch (error) {
+    console.warn("Unable to save intro video state to session storage.", error);
+  }
+}
+
 export default function IntroVideo() {
   const [open, setOpen] = useState(true);
-  const skipButtonRef = useRef<HTMLButtonElement>(null);
+  const skipLinkRef = useRef<HTMLAnchorElement>(null);
   const previousOverflowRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(SESSION_KEY) === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (hasSeenIntro() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setOpen(false);
       return;
     }
@@ -27,16 +44,16 @@ export default function IntroVideo() {
   }, []);
 
   useEffect(() => {
-    if (open) skipButtonRef.current?.focus();
+    if (open) skipLinkRef.current?.focus();
   }, [open]);
 
   const closeIntro = () => {
-    window.sessionStorage.setItem(SESSION_KEY, "true");
+    setOpen(false);
     if (previousOverflowRef.current !== null) {
       document.body.style.overflow = previousOverflowRef.current;
       previousOverflowRef.current = null;
     }
-    setOpen(false);
+    markIntroSeen();
   };
 
   if (!open) return null;
@@ -58,14 +75,17 @@ export default function IntroVideo() {
         onEnded={closeIntro}
         onError={closeIntro}
       />
-      <button
-        ref={skipButtonRef}
-        type="button"
+      <a
+        ref={skipLinkRef}
+        href="/?skipIntro=1"
         className="btn btn-primary intro-skip"
-        onClick={closeIntro}
+        onClick={(event) => {
+          event.preventDefault();
+          closeIntro();
+        }}
       >
         Skip intro
-      </button>
+      </a>
     </div>
   );
 }

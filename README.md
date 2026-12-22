@@ -34,6 +34,11 @@ cp .env.example .env.local      # then fill in the values
 npm run dev                      # http://localhost:3000
 ```
 
+To test on a phone connected to the same Wi-Fi network, find your laptop's IPv4 address with `ipconfig` and open
+`http://<IPv4-address>:3000` on the phone (for example, `http://192.168.1.25:3000`). The dev server listens on
+the network interface; if the phone cannot connect, allow Node.js through Windows Defender Firewall on private
+networks.
+
 For a production check: `npm run build` then `npm start`.
 
 ## Supabase (database)

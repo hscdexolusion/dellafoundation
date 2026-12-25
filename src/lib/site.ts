@@ -82,11 +82,14 @@ export const site = {
     },
     {
       role: "Founding Member",
-      nameParts: undefined,
+      name: "Doris Akomaa Ntiamoah",
+      nameParts: ["Doris", "Akomaa", "Ntiamoah"],
+      image: "/founding-members/doris-akomaa-ntiamoah.jpg",
     },
     {
       role: "Founding Member",
       nameParts: undefined,
+      image: "/founding-members/founding-member-unnamed.jpg",
     },
   ] as TeamMember[],
   interests: [

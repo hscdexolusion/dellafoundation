@@ -67,16 +67,20 @@ export default function AboutPage() {
         <div className="wrap">
           <h2>Our founding team</h2>
           <p className="muted" style={{ maxWidth: 720, marginBottom: 24 }}>
-            Meet our founder and co-founder. Profiles for the other founding team members will be added as they are confirmed.
+            Meet our founder and manager. Profiles for the other founding team members will be added as they are confirmed.
           </p>
-          <div className="founding-members" aria-label="Founding members">
-            {site.team.map((person, index) => (
+          {(() => {
+            const featuredRoles = new Set(["Founder", "Manager"]);
+            const featuredMembers = site.team.filter((person) => featuredRoles.has(person.role));
+            const remainingMembers = site.team.filter((person) => !featuredRoles.has(person.role));
+
+            const renderMember = (person: (typeof site.team)[number], index: number) => (
               <article className="founding-member" key={`${person.role}-${index}`}>
                 {person.image ? (
                   <Image
                     className="avatar-profile founding-member-photo"
                     src={person.image}
-                    alt={`${person.name}, ${person.role}`}
+                    alt={person.name ? `${person.name}, ${person.role}` : person.role}
                     width={280}
                     height={280}
                     style={{ objectPosition: "50% 15%" }}
@@ -97,8 +101,19 @@ export default function AboutPage() {
                 ) : null}
                 <p className="muted">{person.role}</p>
               </article>
-            ))}
-          </div>
+            );
+
+            return (
+              <>
+                <div className="founding-members featured-founders" aria-label="Founder and manager">
+                  {featuredMembers.map(renderMember)}
+                </div>
+                <div className="founding-members remaining-founders" aria-label="Other founding members">
+                  {remainingMembers.map(renderMember)}
+                </div>
+              </>
+            );
+          })()}
         </div>
       </section>
     </>

@@ -63,12 +63,18 @@ export const site = {
       image: "/founding-members/tay-worgbale-stevestan-mawudekakomayor.jpg",
     },
     {
+      role: "Manager",
+      nameParts: undefined,
+    },
+    {
       role: "Co-Founder",
       nameParts: undefined,
     },
     {
       role: "Founding Secretary",
-      nameParts: undefined,
+      name: "Nzeh Adelaide Animah",
+      nameParts: ["Nzeh", "Adelaide", "Animah"],
+      image: "/founding-members/nzeh-adelaide-animah.jpg",
     },
     {
       role: "Founding Treasurer",

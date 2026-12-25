@@ -60,6 +60,8 @@ body:not(:has(.team-root)) .section.mist { background:rgba(255,255,255,.55); bor
 .opt p { min-height:84px; }
 .avatars { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-top:24px; }
 .founding-members { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; margin-top:24px; }
+.featured-founders { grid-template-columns:repeat(2,minmax(0,220px)); justify-content:center; gap:48px; }
+.remaining-founders { grid-template-columns:repeat(6,minmax(0,1fr)); }
 .founding-member { min-width:0; }
 .founding-member .avatar-profile { width:140px; height:140px; border-radius:50%; margin-bottom:20px; }
 .founding-member-photo { display:block; object-fit:cover; object-position:50% 15%; }
